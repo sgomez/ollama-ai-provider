@@ -1,5 +1,5 @@
 import {
-  EmbeddingModelV1,
+  EmbeddingModelV2,
   TooManyEmbeddingValuesForCallError,
 } from '@ai-sdk/provider'
 import {
@@ -20,8 +20,8 @@ type OllamaEmbeddingConfig = {
   headers: () => Record<string, string | undefined>
   provider: string
 }
-export class OllamaEmbeddingModel implements EmbeddingModelV1<string> {
-  readonly specificationVersion = 'v1'
+export class OllamaEmbeddingModel implements EmbeddingModelV2<string> {
+  readonly specificationVersion = 'v2'
   readonly modelId: OllamaEmbeddingModelId
 
   private readonly config: OllamaEmbeddingConfig
@@ -52,8 +52,8 @@ export class OllamaEmbeddingModel implements EmbeddingModelV1<string> {
   async doEmbed({
     abortSignal,
     values,
-  }: Parameters<EmbeddingModelV1<string>['doEmbed']>[0]): Promise<
-    Awaited<ReturnType<EmbeddingModelV1<string>['doEmbed']>>
+  }: Parameters<EmbeddingModelV2<string>['doEmbed']>[0]): Promise<
+    Awaited<ReturnType<EmbeddingModelV2<string>['doEmbed']>>
   > {
     if (values.length > this.maxEmbeddingsPerCall) {
       throw new TooManyEmbeddingValuesForCallError({
@@ -81,7 +81,7 @@ export class OllamaEmbeddingModel implements EmbeddingModelV1<string> {
 
     return {
       embeddings: response.embeddings,
-      rawResponse: { headers: responseHeaders },
+      response: { headers: responseHeaders },
       usage: response.prompt_eval_count
         ? { tokens: response.prompt_eval_count }
         : undefined,
