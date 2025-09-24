@@ -21,7 +21,10 @@ import { mapOllamaFinishReason } from '@/map-ollama-finish-reason'
 import { OllamaChatModelId, OllamaChatSettings } from '@/ollama-chat-settings'
 import { ollamaFailedResponseHandler } from '@/ollama-error'
 import { prepareTools } from '@/prepare-tools'
-import { createJsonStreamResponseHandler, removeUndefined } from '@/utils'
+import {
+  createJsonStreamResponseHandler,
+  removeUndefinedEntries,
+} from '@/utils'
 
 interface OllamaChatConfig {
   baseURL: string
@@ -83,7 +86,7 @@ export class OllamaChatLanguageModel implements LanguageModelV1 {
     const baseArguments = {
       format: responseFormat?.type,
       model: this.modelId,
-      options: removeUndefined({
+      options: removeUndefinedEntries({
         f16_kv: this.settings.f16Kv,
         frequency_penalty: frequencyPenalty,
         low_vram: this.settings.lowVram,

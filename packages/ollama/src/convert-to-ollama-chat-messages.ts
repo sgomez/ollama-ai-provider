@@ -73,6 +73,18 @@ export function convertToOllamaChatMessages(
               })
               break
             }
+            case 'reasoning': {
+              // Reasoning parts are not supported by Ollama, skip them
+              break
+            }
+            case 'redacted-reasoning': {
+              // Redacted reasoning parts are not supported by Ollama, skip them
+              break
+            }
+            case 'file': {
+              // File parts are not supported by Ollama, skip them
+              break
+            }
             default: {
               const _exhaustiveCheck: never = part
               throw new Error(`Unsupported part: ${_exhaustiveCheck}`)
