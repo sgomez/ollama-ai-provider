@@ -22,8 +22,8 @@ describe('createJsonStreamResponseHandler', () => {
     })
 
     expect(await convertReadableStreamToArray(stream)).toStrictEqual([
-      { success: true, value: { a: 1 } },
-      { success: true, value: { a: 2 } },
+      { rawValue: { a: 1 }, success: true, value: { a: 1 } },
+      { rawValue: { a: 2 }, success: true, value: { a: 2 } },
     ])
   })
 
@@ -42,7 +42,7 @@ describe('createJsonStreamResponseHandler', () => {
     })
 
     expect(await convertReadableStreamToArray(stream)).toStrictEqual([
-      { success: true, value: { a: 1 } },
+      { rawValue: { a: 1 }, success: true, value: { a: 1 } },
     ])
   })
 
@@ -63,10 +63,10 @@ describe('createJsonStreamResponseHandler', () => {
     })
 
     expect(await convertReadableStreamToArray(stream)).toStrictEqual([
-      { success: true, value: { a: 1 } },
-      { success: true, value: { a: 2 } },
-      { success: true, value: { a: 3 } },
-      { success: true, value: { a: 4 } },
+      { rawValue: { a: 1 }, success: true, value: { a: 1 } },
+      { rawValue: { a: 2 }, success: true, value: { a: 2 } },
+      { rawValue: { a: 3 }, success: true, value: { a: 3 } },
+      { rawValue: { a: 4 }, success: true, value: { a: 4 } },
     ])
   })
 })

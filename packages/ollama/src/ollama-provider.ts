@@ -9,6 +9,9 @@ import {
   OllamaEmbeddingSettings,
 } from '@/ollama-embedding-settings'
 
+import { withUserAgentSuffix } from './utils'
+import { VERSION } from './version'
+
 export interface OllamaProvider extends ProviderV1 {
   (modelId: OllamaChatModelId, settings?: OllamaChatSettings): LanguageModelV1
 
@@ -59,9 +62,13 @@ export function createOllama(
   const baseURL =
     withoutTrailingSlash(options.baseURL) ?? 'http://127.0.0.1:11434/api'
 
-  const getHeaders = () => ({
-    ...options.headers,
-  })
+  const getHeaders = () =>
+    withUserAgentSuffix(
+      {
+        ...options.headers,
+      },
+      `ai-sdk/ollama/${VERSION}`,
+    )
 
   const createChatModel = (
     modelId: OllamaChatModelId,

@@ -4,7 +4,7 @@ import {
   JsonTestServer,
   StreamingTestServer,
 } from '@ai-sdk/provider-utils/test'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { createOllama } from '@/ollama-provider'
 
@@ -15,6 +15,10 @@ const TEST_PROMPT: LanguageModelV1Prompt = [
 const provider = createOllama()
 
 const model = provider.chat('model')
+
+vi.mock('./version', () => ({
+  VERSION: '0.0.0-test',
+}))
 
 describe('doGenerate', () => {
   const server = new JsonTestServer('http://127.0.0.1:11434/api/chat')
@@ -258,6 +262,7 @@ describe('doGenerate', () => {
       'content-type': 'application/json',
       'custom-provider-header': 'provider-header-value',
       'custom-request-header': 'request-header-value',
+      'user-agent': 'ai-sdk/ollama/0.0.0-test',
     })
   })
 
@@ -494,6 +499,7 @@ describe('doStream', () => {
     expect(requestHeaders).toStrictEqual({
       'content-type': 'application/json',
       'custom-header': 'test-header',
+      'user-agent': 'ai-sdk/ollama/0.0.0-test',
     })
   })
 })

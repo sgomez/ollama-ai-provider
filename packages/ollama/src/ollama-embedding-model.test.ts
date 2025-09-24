@@ -1,5 +1,6 @@
 import { EmbeddingModelV1Embedding } from '@ai-sdk/provider'
 import { JsonTestServer } from '@ai-sdk/provider-utils/test'
+import { describe, expect, it, vi } from 'vitest'
 
 import { createOllama } from './ollama-provider'
 
@@ -11,6 +12,10 @@ const testValues = ['sunny day at the beach', 'rainy day in the city']
 
 const provider = createOllama({})
 const model = provider.embedding('all-minilm')
+
+vi.mock('./version', () => ({
+  VERSION: '0.0.0-test',
+}))
 
 describe('doEmbed', () => {
   const server = new JsonTestServer('http://127.0.0.1:11434/api/embed')
@@ -87,6 +92,7 @@ describe('doEmbed', () => {
     expect(requestHeaders).toStrictEqual({
       'content-type': 'application/json',
       'custom-header': 'test-header',
+      'user-agent': 'ai-sdk/ollama/0.0.0-test',
     })
   })
 })
